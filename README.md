@@ -57,7 +57,7 @@ stepGame(state, dt);          // dt in seconds
 
 // read state for rendering:
 //   state.bird {x,y,vx,vy}, state.zones, state.stars, state.score,
-//   state.bestScore, state.combo, state.phase, state.paused, state.difficulty, ...
+//   state.bestScore, state.stars.combo, state.phase, state.paused, state.difficulty, ...
 
 const snapshot = toJSON(state); // serializable summary
 ```

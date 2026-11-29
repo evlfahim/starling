@@ -203,6 +203,8 @@ export function toJSON(state: GameState): Record<string, unknown> {
     score: state.score,
     bestScore: state.bestScore,
     bestCombo: state.bestCombo,
+    combo: state.stars.combo,
+    paused: state.paused,
     collected: state.collected,
     difficulty: state.difficulty,
     runTime: state.time,
