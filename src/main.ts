@@ -1,27 +1,117 @@
 import './style.css';
+import {
+  createGame,
+  startGame,
+  restartGame,
+  setFlap,
+  stepGame,
+  type GameState,
+} from './core';
+import { render, type Particle } from './ui/render';
 
 const canvas = document.getElementById('game') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
 
+const WORLD_W = 960;
+const WORLD_H = 540;
+
 function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  const scale = Math.min(window.innerWidth / WORLD_W, window.innerHeight / WORLD_H);
+  canvas.width = Math.floor(WORLD_W * scale);
+  canvas.height = Math.floor(WORLD_H * scale);
+  canvas.style.width = `${canvas.width}px`;
+  canvas.style.height = `${canvas.height}px`;
 }
 window.addEventListener('resize', resize);
 resize();
 
-let t = 0;
+const storage = typeof localStorage !== 'undefined' ? localStorage : null;
+const state: GameState = createGame({
+  bounds: { width: WORLD_W, height: WORLD_H },
+  storage,
+});
+
+const particles: Particle[] = [];
+let lastTime = performance.now();
+let lastCollected = 0;
+
+function spawnBurst(x: number, y: number): void {
+  for (let i = 0; i < 14; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = 60 + Math.random() * 160;
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - 40,
+      life: 0.6 + Math.random() * 0.4,
+      maxLife: 1,
+      color: Math.random() < 0.5 ? '#ffd166' : '#fff3c4',
+      size: 2 + Math.random() * 3,
+    });
+  }
+}
+
 function frame(now: number) {
-  t = now / 1000;
-  ctx.fillStyle = '#0b1026';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#ffd166';
-  ctx.font = 'bold 48px system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('Starling', canvas.width / 2, canvas.height / 2 - 10);
-  ctx.fillStyle = '#8ecae6';
-  ctx.font = '16px system-ui, sans-serif';
-  ctx.fillText('wind currents · stars · daily seed', canvas.width / 2, canvas.height / 2 + 28);
+  const dt = Math.min((now - lastTime) / 1000, 0.1);
+  lastTime = now;
+
+  if (state.phase === 'playing') {
+    stepGame(state, dt);
+    if (state.collected > lastCollected) {
+      spawnBurst(state.bird.x, state.bird.y);
+      lastCollected = state.collected;
+    }
+  }
+
+  // update particles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.life -= dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vy += 300 * dt;
+    if (p.life <= 0) particles.splice(i, 1);
+  }
+
+  const scale = canvas.width / WORLD_W;
+  ctx.save();
+  ctx.scale(scale, scale);
+  render(ctx, state, { time: now / 1000, particles });
+  ctx.restore();
+
   requestAnimationFrame(frame);
 }
+
+function press() {
+  if (state.phase === 'menu') {
+    startGame(state);
+    setFlap(state, true);
+  } else if (state.phase === 'gameover') {
+    restartGame(state);
+    setFlap(state, true);
+  } else {
+    setFlap(state, true);
+  }
+}
+function release() {
+  setFlap(state, false);
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'ArrowUp') {
+    e.preventDefault();
+    if (!e.repeat) press();
+  }
+});
+window.addEventListener('keyup', (e) => {
+  if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'ArrowUp') release();
+});
+canvas.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  press();
+});
+window.addEventListener('pointerup', release);
+window.addEventListener('pointercancel', release);
+
 requestAnimationFrame(frame);
