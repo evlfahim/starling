@@ -49,7 +49,7 @@ export interface GameOptions {
 }
 
 export const DEFAULT_BOUNDS: GameBounds = { width: 960, height: 540 };
-export const STAR_COUNT = 14;
+export const STAR_COUNT = 36;
 export const ZONE_COUNT = 5;
 
 function storageKey(seed: number): string {
@@ -156,12 +156,10 @@ export function stepGame(state: GameState, dt: number): GameState {
     state.physics,
   );
 
-  const collected = collectStars(state.stars, state.bird.x, state.bird.y, state.time);
-  if (collected) {
-    state.score = state.stars.score;
-    state.collected = state.stars.collected;
-    state.bestCombo = state.stars.bestCombo;
-  }
+  collectStars(state.stars, state.bird.x, state.bird.y, state.time);
+  state.score = state.stars.score;
+  state.collected = state.stars.collected;
+  state.bestCombo = state.stars.bestCombo;
 
   // Ground = game over.
   if (state.bird.y > state.bounds.height - 8) {

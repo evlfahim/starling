@@ -66,6 +66,8 @@ describe('game state machine', () => {
     const storage = memStorage();
     const g = createGame({ bounds, seed: 12345, storage });
     startGame(g);
+    g.stars.score = 500;
+    g.stars.stars.forEach((st) => { st.collected = true; });
     g.score = 500;
     g.bird.y = bounds.height - 8;
     stepGame(g, 0.016);

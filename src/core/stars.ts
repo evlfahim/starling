@@ -71,7 +71,7 @@ export function collectStars(
   x: number,
   y: number,
   now: number,
-  collectRadius = 28,
+  collectRadius = 36,
 ): Star | null {
   // Expire combo if window elapsed.
   if (state.lastCollectAt >= 0 && now - state.lastCollectAt > COMBO_WINDOW) {

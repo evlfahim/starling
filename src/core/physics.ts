@@ -12,10 +12,10 @@ export interface PhysicsParams {
 }
 
 export const DEFAULT_PHYSICS: PhysicsParams = {
-  gravity: 900,
-  lift: 1600,
-  drag: 0.6,
-  dragX: 0.4,
+  gravity: 620,
+  lift: 1500,
+  drag: 0.45,
+  dragX: 0.35,
 };
 
 export interface BirdState {
