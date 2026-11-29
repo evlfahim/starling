@@ -27,7 +27,7 @@ Plain web: TypeScript + Canvas 2D, Vite for dev/build, Vitest for tests, no paid
 Core logic lives in src/core (pure TS: physics.ts, wind.ts, stars.ts, seed.ts, game.ts) with no DOM/canvas imports; UI in src/ui renders state. To wrap as a plugin, import the core and drive it from any host (e.g., a game engine, editor, or another web app) by calling createGame(seed), step(dt), and reading state; the host supplies rendering and input.
 
 ## Steps
-- [ ] 1. Scaffold project: npm init, install vite/typescript/vitest, add index.html and src/main.ts, run `npm run dev` to verify it serves
+- [x] 1. Scaffold project: npm init, install vite/typescript/vitest, add index.html and src/main.ts, run `npm run dev` to verify it serves
 - [ ] 2. Add Vitest and a smoke test for the core module, run `npm test`
 - [ ] 3. Implement seeded RNG (mulberry32) and daily seed derivation from date, with tests for determinism, run `npm test`
 - [ ] 4. Implement physics: gravity, lift, drag, velocity integration, with tests for terminal velocity and glide, run `npm test`
