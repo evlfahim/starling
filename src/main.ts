@@ -7,6 +7,8 @@ import {
   togglePause,
   stepGame,
   type GameState,
+  shareText,
+  shareCode,
 } from './core';
 import { render, type Particle } from './ui/render';
 import { AudioFX } from './ui/audio';
@@ -46,7 +48,7 @@ function showToast(msg: string): void {
   toastTimer = window.setTimeout(() => toast.classList.remove('show'), 1600);
 }
 async function copyShare(): Promise<void> {
-  const text = `Starling daily #${state.seedCode} — score ${state.score} (best ${state.bestScore})`;
+  const text = shareText(state.seedCode, state.score, state.bestScore, state.collected, state.stars.stars.length);
   try {
     await navigator.clipboard.writeText(text);
     showToast('Copied seed to clipboard');
@@ -57,7 +59,7 @@ async function copyShare(): Promise<void> {
     document.body.appendChild(ta);
     ta.select();
     try { document.execCommand('copy'); showToast('Copied seed to clipboard'); }
-    catch { showToast(`Seed: ${state.seedCode}`); }
+    catch { showToast(`Seed: ${shareCode(state.seedCode)}`); }
     ta.remove();
   }
 }

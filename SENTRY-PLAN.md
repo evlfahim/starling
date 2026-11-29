@@ -41,6 +41,6 @@ Core logic lives in src/core (pure TS: physics.ts, wind.ts, stars.ts, seed.ts, g
 - [x] 12. Polish visuals and audio (procedural wing/star sounds via WebAudio), run `npm run dev`
 - [x] 13. Write README with how to run (`npm install && npm run dev`), how to test (`npm test`), and how to wrap the core as a plugin (import src/core, drive createGame/step/state)
 - [x] 14. Fix README plugin example to read state.stars.combo and add combo/paused to toJSON output
-- [ ] 15. Replace inline share text in main.ts with the exported shareText()/shareCode() from src/core/share.ts
+- [x] 15. Replace inline share text in main.ts with the exported shareText()/shareCode() from src/core/share.ts
 - [ ] 16. Playtest and tune physics/difficulty/star density (e.g., flap cadence, gravity, star spawn rate) so a normal run lasts longer and collects more stars
 - [ ] 17. Add a core probe/test asserting toJSON includes combo and paused, and verify the share helpers are exercised by the UI
