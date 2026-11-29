@@ -38,5 +38,5 @@ Core logic lives in src/core (pure TS: physics.ts, wind.ts, stars.ts, seed.ts, g
 - [x] 9. Add input handling (keyboard + pointer/touch) and pause/restart/mute, run `npm run dev` and verify
 - [x] 10. Add daily-seed share code display and copy-to-clipboard, run `npm test` and `npm run dev`
 - [x] 11. Add difficulty ramp and run-length/score summary screen, run `npm test`
-- [ ] 12. Polish visuals and audio (procedural wing/star sounds via WebAudio), run `npm run dev`
+- [x] 12. Polish visuals and audio (procedural wing/star sounds via WebAudio), run `npm run dev`
 - [ ] 13. Write README with how to run (`npm install && npm run dev`), how to test (`npm test`), and how to wrap the core as a plugin (import src/core, drive createGame/step/state)

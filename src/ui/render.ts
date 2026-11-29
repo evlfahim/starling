@@ -44,6 +44,31 @@ function drawSky(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fill();
 }
 
+function drawClouds(ctx: CanvasRenderingContext2D, w: number, h: number, time: number): void {
+  ctx.save();
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
+  for (let i = 0; i < 4; i++) {
+    const speed = 8 + i * 5;
+    const cx = ((i * 320 + time * speed) % (w + 320)) - 160;
+    const cy = h * (0.12 + (i % 3) * 0.14);
+    const s = 0.7 + (i % 3) * 0.35;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 70 * s, 18 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + 40 * s, cy + 6 * s, 46 * s, 14 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx - 44 * s, cy + 8 * s, 40 * s, 12 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawVignette(ctx: CanvasRenderingContext2D, w: number, h: number): void {
+  const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.75);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(5,8,20,0.38)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+}
+
 function drawHills(ctx: CanvasRenderingContext2D, w: number, h: number, time: number): void {
   const layers = [
     { color: '#2c3a5e', amp: 46, base: 0.78, speed: 6, freq: 0.004 },
@@ -129,11 +154,35 @@ function drawStar(ctx: CanvasRenderingContext2D, x: number, y: number, r: number
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
+  // Sparkle glint
+  const glint = (Math.sin(time * 3 + id * 2.3) + 1) / 2;
+  if (glint > 0.55) {
+    ctx.globalAlpha = (glint - 0.55) * 1.6;
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.4;
+    const gx = rr * 0.35, gy = -rr * 0.35, gl = rr * 0.55;
+    ctx.beginPath();
+    ctx.moveTo(gx - gl, gy); ctx.lineTo(gx + gl, gy);
+    ctx.moveTo(gx, gy - gl); ctx.lineTo(gx, gy + gl);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
   ctx.restore();
 }
 
 function drawBird(ctx: CanvasRenderingContext2D, state: GameState, time: number): void {
   const { x, y, vx, vy } = state.bird;
+  // Soft shadow on the ground
+  const groundY = state.bounds.height - 8;
+  const heightAbove = Math.max(0, groundY - y);
+  const shadowScale = Math.max(0.25, 1 - heightAbove / 600);
+  ctx.save();
+  ctx.globalAlpha = 0.22 * shadowScale;
+  ctx.fillStyle = '#000';
+  ctx.beginPath();
+  ctx.ellipse(x, groundY + 6, 16 * shadowScale, 4 * shadowScale, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
   const angle = Math.max(-0.5, Math.min(0.6, vy * 0.0012));
   const flapPhase = state.flap ? time * 28 : time * 6;
   const wing = Math.sin(flapPhase);
@@ -224,7 +273,8 @@ function drawHUD(ctx: CanvasRenderingContext2D, state: GameState, w: number): vo
 
   if (state.stars.combo > 1) {
     ctx.textAlign = 'right';
-    ctx.font = 'bold 22px system-ui, sans-serif';
+    const pulse = 1 + Math.max(0, 1 - (state.time - state.stars.lastCollectAt) * 2) * 0.35;
+    ctx.font = `bold ${Math.round(22 * pulse)}px system-ui, sans-serif`;
     ctx.fillStyle = '#ffd166';
     ctx.fillText(`x${(1 + (state.stars.combo - 1) * 0.5).toFixed(1)} combo ${state.stars.combo}`, w - 16, 36);
   }
@@ -285,6 +335,7 @@ export function render(ctx: CanvasRenderingContext2D, state: GameState, info: Re
   const time = info.time;
 
   drawSky(ctx, w, h);
+  drawClouds(ctx, w, h, time);
   drawHills(ctx, w, h, time);
 
   for (const z of state.zones) drawWindZone(ctx, z, time);
@@ -296,6 +347,8 @@ export function render(ctx: CanvasRenderingContext2D, state: GameState, info: Re
   drawParticles(ctx, info.particles);
   drawBird(ctx, state, time);
   drawHUD(ctx, state, w);
+
+  drawVignette(ctx, w, h);
 
   if (state.phase === 'playing' && state.paused) {
     ctx.fillStyle = 'rgba(10, 14, 32, 0.55)';

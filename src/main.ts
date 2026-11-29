@@ -66,6 +66,7 @@ const particles: Particle[] = [];
 let lastTime = performance.now();
 let lastCollected = 0;
 let lastPhase = state.phase;
+let lastPaused = state.paused;
 
 function spawnBurst(x: number, y: number): void {
   for (let i = 0; i < 14; i++) {
@@ -92,12 +93,23 @@ function frame(now: number) {
     stepGame(state, dt);
     if (state.collected > lastCollected) {
       spawnBurst(state.bird.x, state.bird.y);
-      audio.star();
+      audio.star(state.stars.combo);
       lastCollected = state.collected;
     }
+    // Wind ambience follows local wind strength
+    const wind = state.zones.reduce((acc, z) => {
+      const dx = Math.abs(state.bird.x - z.x);
+      const dy = Math.abs(state.bird.y - z.y);
+      if (dx < z.width / 2 && dy < z.height / 2) return acc + z.strength;
+      return acc;
+    }, 0);
+    audio.setWindLevel(wind / 700);
   }
 
   if (state.phase === 'gameover' && lastPhase === 'playing') audio.over();
+  if (state.paused && lastPhase === state.phase && !lastPaused) audio.pause();
+  if (!state.paused && lastPaused) audio.resume();
+  lastPaused = state.paused;
   lastPhase = state.phase;
 
   for (let i = particles.length - 1; i >= 0; i--) {
@@ -119,6 +131,7 @@ function frame(now: number) {
 }
 
 function press() {
+  audio.startWind();
   if (state.phase === 'menu') {
     startGame(state);
     setFlap(state, true);
