@@ -28,7 +28,7 @@ Core logic lives in src/core (pure TS: physics.ts, wind.ts, stars.ts, seed.ts, g
 
 ## Steps
 - [x] 1. Scaffold project: npm init, install vite/typescript/vitest, add index.html and src/main.ts, run `npm run dev` to verify it serves
-- [ ] 2. Add Vitest and a smoke test for the core module, run `npm test`
+- [x] 2. Add Vitest and a smoke test for the core module, run `npm test`
 - [ ] 3. Implement seeded RNG (mulberry32) and daily seed derivation from date, with tests for determinism, run `npm test`
 - [ ] 4. Implement physics: gravity, lift, drag, velocity integration, with tests for terminal velocity and glide, run `npm test`
 - [ ] 5. Implement wind-current zones (seeded positions, strength, direction) with tests for push force, run `npm test`

@@ -1,0 +1,1 @@
+- 2026-11-30 00:45 Step 1 done: Scaffolded Starling: npm init with vite/typescript/vitest, package.json scripts (dev/build/preview/test), tsconfig.json, index.html, src/main.ts (canvas placeholder rendering 'Starling'), src/style.css, src/core and src/ui folders. Verified: dev server serves index.html and /src/main.ts (HTTP 200), and `npm run build` succeeds.
