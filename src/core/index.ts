@@ -17,3 +17,5 @@ export * from './seed';
 export * from './physics';
 
 export * from './wind';
+
+export * from './stars';

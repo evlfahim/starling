@@ -32,7 +32,7 @@ Core logic lives in src/core (pure TS: physics.ts, wind.ts, stars.ts, seed.ts, g
 - [x] 3. Implement seeded RNG (mulberry32) and daily seed derivation from date, with tests for determinism, run `npm test`
 - [x] 4. Implement physics: gravity, lift, drag, velocity integration, with tests for terminal velocity and glide, run `npm test`
 - [x] 5. Implement wind-current zones (seeded positions, strength, direction) with tests for push force, run `npm test`
-- [ ] 6. Implement star spawning and collection with combo multiplier, with tests for pickup and combo reset, run `npm test`
+- [x] 6. Implement star spawning and collection with combo multiplier, with tests for pickup and combo reset, run `npm test`
 - [ ] 7. Implement game state machine (menu/playing/gameover) and score/best persistence, with tests, run `npm test`
 - [ ] 8. Build canvas UI: bird sprite with wing flap, wind-current bands, stars, HUD, parallax background, run `npm run dev` and play
 - [ ] 9. Add input handling (keyboard + pointer/touch) and pause/restart/mute, run `npm run dev` and verify
