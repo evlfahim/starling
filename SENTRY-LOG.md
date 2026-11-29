@@ -20,3 +20,4 @@
 - 2026-11-30 01:06 Step 17 done: Added core probe test asserting toJSON includes combo and paused (test/game.test.ts) and a UI-wiring test asserting src/main.ts imports and calls shareText/shareCode (test/share.test.ts). Verified: npm test 52/52 pass.
 - 2026-11-30 01:07 Reviewer: 8/10. A well-scoped, fully-checked-off plan with a clean pure-core/UI split, seeded daily challenge, and plugin-friendly architecture that clearly differentiates from the three named alternatives, though implementation quality can't be verified from the plan alone.
 - 2026-11-30 01:07 Demo: the app didn't start for screenshots.
+- 2026-11-30 01:08 Writer: Rewrote README.md (one-line pitch, comparison table vs the three named alternatives, features, install/run, tests, controls, plugin-wrapping guide with correct state.stars.combo path) and added CHANGELOG.md (0.1.0). No screenshots exist in docs/screenshots/, so no image references were added. No code changed.

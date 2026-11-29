@@ -1,8 +1,32 @@
 # Starling
 
-A physics-driven browser arcade game: guide a starling through shifting wind currents to collect stars. A deterministic daily seed makes every day's run unique.
+A physics-driven browser arcade game: guide a starling through shifting wind currents to collect stars — with a deterministic daily seed that makes every day's run unique.
 
-## How to run
+## Why Starling
+
+| | Starling | johncheng2/birdgame_3 | Mainuddin-Khaled/Breakout-Clone-Unity | serenidhipity/dandelion-drifts |
+|---|---|---|---|---|
+| Physics-based movement (gravity, lift, drag, wind) | ✅ | ❌ static wind | ❌ tap-only | ❌ |
+| Visible wind-current zones | ✅ | ❌ | ❌ | ❌ |
+| Star collection + combo multiplier | ✅ | ❌ | ❌ | ❌ |
+| Daily seeded challenge | ✅ | ❌ | ❌ | ❌ |
+| Continuous physics (not discrete taps) | ✅ | ❌ | ❌ | ❌ |
+
+Starling combines continuous physics, visible wind currents, star collection with a combo multiplier, and a deterministic daily seed — none of which the alternatives above offer together.
+
+## Features
+
+- Continuous physics: gravity, lift, drag, and seeded wind-current zones with smooth acceleration
+- Visible flowing wind-current bands that push the bird horizontally and vertically
+- Star collection with combo multiplier and particle burst
+- Daily seed: deterministic pseudo-random wind field and star layout per calendar day, with a shareable seed code
+- Score persistence (localStorage) and best-score tracking per day
+- Day-cycle difficulty ramp: wind strength and current density increase over a run
+- Pause, restart, and mute controls; keyboard (Space/W/Up) and pointer/touch support
+- Minimal parallax sky/hills background with animated bird wing flap
+- Pure core module (physics, wind, stars, seed) decoupled from canvas UI for plugin wrapping
+
+## Install and run
 
 ```bash
 npm install
@@ -11,7 +35,7 @@ npm run dev
 
 Then open the printed local URL (Vite dev server). Production build: `npm run build` (output in `dist/`), preview with `npm run preview`.
 
-## How to test
+## Tests
 
 ```bash
 npm test
@@ -59,7 +83,7 @@ stepGame(state, dt);          // dt in seconds
 //   state.bird {x,y,vx,vy}, state.zones, state.stars, state.score,
 //   state.bestScore, state.stars.combo, state.phase, state.paused, state.difficulty, ...
 
-const snapshot = toJSON(state); // serializable summary
+const snapshot = toJSON(state); // serializable summary (includes combo and paused)
 ```
 
 The host supplies rendering (canvas, WebGL, DOM) and input; the core owns physics, wind, stars, seed, scoring, and persistence. `togglePause(state)` pauses/resumes; `restartGame(state)` resets the run in place.
