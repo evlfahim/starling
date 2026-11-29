@@ -19,3 +19,5 @@ export * from './physics';
 export * from './wind';
 
 export * from './stars';
+
+export * from './game';
