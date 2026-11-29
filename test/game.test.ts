@@ -133,3 +133,45 @@ describe('pause', () => {
     expect(g.paused).toBe(false);
   });
 });
+
+describe('difficulty ramp & summary', () => {
+  it('ramps continuously and caps at 2.5x', async () => {
+    const g = createGame({ bounds, seed: 12345 });
+    startGame(g);
+    setFlap(g, true);
+    for (let i = 0; i < 2000; i++) stepGame(g, 0.1);
+    expect(g.difficulty).toBeLessThanOrEqual(2.5);
+  });
+
+  it('sets newBest on gameover when score beats best', async () => {
+    const storage = memStorage();
+    const g = createGame({ bounds, seed: 12345, storage });
+    startGame(g);
+    g.score = 100;
+    g.bird.y = bounds.height - 8;
+    stepGame(g, 0.016);
+    expect(g.phase).toBe('gameover');
+    expect(g.newBest).toBe(true);
+    expect(g.bestScore).toBe(100);
+  });
+
+  it('newBest is false when score does not beat best', async () => {
+    const storage = memStorage();
+    storage.data.set('starling:best:12345', '500');
+    const g = createGame({ bounds, seed: 12345, storage });
+    startGame(g);
+    g.score = 100;
+    g.bird.y = bounds.height - 8;
+    stepGame(g, 0.016);
+    expect(g.newBest).toBe(false);
+  });
+
+  it('toJSON includes runTime and newBest', async () => {
+    const g = createGame({ bounds, seed: 12345 });
+    startGame(g);
+    stepGame(g, 0.016);
+    const j = toJSON(g);
+    expect(typeof j.runTime).toBe('number');
+    expect(typeof j.newBest).toBe('boolean');
+  });
+});

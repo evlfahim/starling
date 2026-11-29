@@ -267,7 +267,15 @@ function drawOverlay(ctx: CanvasRenderingContext2D, state: GameState, w: number,
     ctx.font = '17px system-ui, sans-serif';
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     ctx.fillText(`Best ${state.bestScore}   ·   Best combo x${state.bestCombo}   ·   ${state.collected} stars`, w / 2, h / 2 + 16);
-    ctx.fillText('Press SPACE or tap to fly again', w / 2, h / 2 + 52);
+    ctx.fillText(`Run ${state.time.toFixed(1)}s   ·   Difficulty x${state.difficulty.toFixed(2)}`, w / 2, h / 2 + 40);
+    if (state.newBest) {
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 20px system-ui, sans-serif';
+      ctx.fillText('★ New best! ★', w / 2, h / 2 + 70);
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = '17px system-ui, sans-serif';
+    ctx.fillText('Press SPACE or tap to fly again', w / 2, h / 2 + (state.newBest ? 96 : 70));
   }
 }
 

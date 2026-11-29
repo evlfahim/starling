@@ -28,6 +28,7 @@ export interface GameState {
   collected: number;
   flap: boolean;
   difficulty: number;
+  newBest: boolean;
   physics?: PhysicsParams;
   storage?: StorageLike | null;
 }
@@ -97,6 +98,7 @@ export function createGame(opts: GameOptions): GameState {
     collected: 0,
     flap: false,
     difficulty: 1,
+    newBest: false,
     physics: opts.physics,
     storage: opts.storage ?? null,
   };
@@ -112,6 +114,7 @@ function resetRun(state: GameState): void {
   state.collected = 0;
   state.bestCombo = 0;
   state.difficulty = 1;
+  state.newBest = false;
   state.flap = false;
   state.paused = false;
 }
@@ -138,8 +141,8 @@ export function stepGame(state: GameState, dt: number): GameState {
   if (state.phase !== 'playing' || state.paused) return state;
   const dtClamped = Math.min(Math.max(dt, 0), 0.1);
   state.time += dtClamped;
-  // Difficulty ramp: +2% per 10s, capped at 2x.
-  state.difficulty = Math.min(2, 1 + Math.floor(state.time / 10) * 0.02);
+  // Difficulty ramp: +5% per 10s, capped at 2.5x.
+  state.difficulty = Math.min(2.5, 1 + (state.time / 10) * 0.05);
 
   const wind = windForceAt(state.zones, state.bird.x, state.bird.y);
   state.bird = stepPhysics(
@@ -180,6 +183,7 @@ function endRun(state: GameState): void {
   state.phase = 'gameover';
   if (state.score > state.bestScore) {
     state.bestScore = state.score;
+    state.newBest = state.score > 0;
     saveBest(state.storage, state.seed, state.score);
   }
 }
@@ -201,5 +205,7 @@ export function toJSON(state: GameState): Record<string, unknown> {
     bestCombo: state.bestCombo,
     collected: state.collected,
     difficulty: state.difficulty,
+    runTime: state.time,
+    newBest: state.newBest,
   };
 }
