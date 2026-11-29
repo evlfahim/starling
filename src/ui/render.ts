@@ -251,6 +251,9 @@ function drawOverlay(ctx: CanvasRenderingContext2D, state: GameState, w: number,
     ctx.font = '15px system-ui, sans-serif';
     ctx.fillText('Hold SPACE / W / ↑ or press & hold to flap', w / 2, h / 2 + 12);
     ctx.fillText('Press SPACE or tap to begin', w / 2, h / 2 + 40);
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.font = '13px system-ui, sans-serif';
+    ctx.fillText('P pause · M mute · R restart', w / 2, h / 2 + 100);
     ctx.fillStyle = 'rgba(255,255,255,0.5)';
     ctx.font = '13px system-ui, sans-serif';
     ctx.fillText(`Daily seed: ${state.seedCode}`, w / 2, h / 2 + 76);
@@ -286,5 +289,17 @@ export function render(ctx: CanvasRenderingContext2D, state: GameState, info: Re
   drawBird(ctx, state, time);
   drawHUD(ctx, state, w);
 
-  if (state.phase !== 'playing') drawOverlay(ctx, state, w, h);
+  if (state.phase === 'playing' && state.paused) {
+    ctx.fillStyle = 'rgba(10, 14, 32, 0.55)';
+    ctx.fillRect(0, 0, w, h);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffd166';
+    ctx.font = 'bold 44px system-ui, sans-serif';
+    ctx.fillText('Paused', w / 2, h / 2 - 8);
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.font = '16px system-ui, sans-serif';
+    ctx.fillText('Press P or Esc to resume', w / 2, h / 2 + 28);
+  } else if (state.phase !== 'playing') {
+    drawOverlay(ctx, state, w, h);
+  }
 }

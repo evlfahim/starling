@@ -14,6 +14,7 @@ export interface GameBounds {
 
 export interface GameState {
   phase: GamePhase;
+  paused: boolean;
   seed: number;
   seedCode: string;
   bounds: GameBounds;
@@ -82,6 +83,7 @@ export function createGame(opts: GameOptions): GameState {
   const bird = createBird(bounds.width * 0.25, bounds.height * 0.5);
   return {
     phase: 'menu',
+    paused: false,
     seed,
     seedCode: seed.toString(16).padStart(8, '0'),
     bounds,
@@ -111,6 +113,7 @@ function resetRun(state: GameState): void {
   state.bestCombo = 0;
   state.difficulty = 1;
   state.flap = false;
+  state.paused = false;
 }
 
 export function startGame(state: GameState): GameState {
@@ -120,13 +123,19 @@ export function startGame(state: GameState): GameState {
   return state;
 }
 
+export function togglePause(state: GameState): GameState {
+  if (state.phase !== 'playing') return state;
+  state.paused = !state.paused;
+  return state;
+}
+
 export function setFlap(state: GameState, flap: boolean): GameState {
   state.flap = flap;
   return state;
 }
 
 export function stepGame(state: GameState, dt: number): GameState {
-  if (state.phase !== 'playing') return state;
+  if (state.phase !== 'playing' || state.paused) return state;
   const dtClamped = Math.min(Math.max(dt, 0), 0.1);
   state.time += dtClamped;
   // Difficulty ramp: +2% per 10s, capped at 2x.

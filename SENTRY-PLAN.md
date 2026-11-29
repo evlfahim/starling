@@ -35,7 +35,7 @@ Core logic lives in src/core (pure TS: physics.ts, wind.ts, stars.ts, seed.ts, g
 - [x] 6. Implement star spawning and collection with combo multiplier, with tests for pickup and combo reset, run `npm test`
 - [x] 7. Implement game state machine (menu/playing/gameover) and score/best persistence, with tests, run `npm test`
 - [x] 8. Build canvas UI: bird sprite with wing flap, wind-current bands, stars, HUD, parallax background, run `npm run dev` and play
-- [ ] 9. Add input handling (keyboard + pointer/touch) and pause/restart/mute, run `npm run dev` and verify
+- [x] 9. Add input handling (keyboard + pointer/touch) and pause/restart/mute, run `npm run dev` and verify
 - [ ] 10. Add daily-seed share code display and copy-to-clipboard, run `npm test` and `npm run dev`
 - [ ] 11. Add difficulty ramp and run-length/score summary screen, run `npm test`
 - [ ] 12. Polish visuals and audio (procedural wing/star sounds via WebAudio), run `npm run dev`

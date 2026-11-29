@@ -103,3 +103,33 @@ describe('game state machine', () => {
     expect(typeof j.score).toBe('number');
   });
 });
+
+describe('pause', () => {
+  it('togglePause flips paused and stepGame no-ops while paused', async () => {
+    const { togglePause } = await import('../src/core/game');
+    const g = createGame({ bounds, seed: 12345 });
+    startGame(g);
+    togglePause(g);
+    expect(g.paused).toBe(true);
+    const t = g.time;
+    stepGame(g, 0.016);
+    expect(g.time).toBe(t);
+    togglePause(g);
+    expect(g.paused).toBe(false);
+  });
+
+  it('togglePause is a no-op in menu phase', async () => {
+    const { togglePause } = await import('../src/core/game');
+    const g = createGame({ bounds, seed: 12345 });
+    togglePause(g);
+    expect(g.paused).toBe(false);
+  });
+
+  it('restartGame clears paused', () => {
+    const g = createGame({ bounds, seed: 12345 });
+    startGame(g);
+    g.paused = true;
+    restartGame(g);
+    expect(g.paused).toBe(false);
+  });
+});

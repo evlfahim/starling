@@ -4,10 +4,12 @@ import {
   startGame,
   restartGame,
   setFlap,
+  togglePause,
   stepGame,
   type GameState,
 } from './core';
 import { render, type Particle } from './ui/render';
+import { AudioFX } from './ui/audio';
 
 const canvas = document.getElementById('game') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
@@ -31,9 +33,11 @@ const state: GameState = createGame({
   storage,
 });
 
+const audio = new AudioFX();
 const particles: Particle[] = [];
 let lastTime = performance.now();
 let lastCollected = 0;
+let lastPhase = state.phase;
 
 function spawnBurst(x: number, y: number): void {
   for (let i = 0; i < 14; i++) {
@@ -56,15 +60,18 @@ function frame(now: number) {
   const dt = Math.min((now - lastTime) / 1000, 0.1);
   lastTime = now;
 
-  if (state.phase === 'playing') {
+  if (state.phase === 'playing' && !state.paused) {
     stepGame(state, dt);
     if (state.collected > lastCollected) {
       spawnBurst(state.bird.x, state.bird.y);
+      audio.star();
       lastCollected = state.collected;
     }
   }
 
-  // update particles
+  if (state.phase === 'gameover' && lastPhase === 'playing') audio.over();
+  lastPhase = state.phase;
+
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
     p.life -= dt;
@@ -87,21 +94,40 @@ function press() {
   if (state.phase === 'menu') {
     startGame(state);
     setFlap(state, true);
+    audio.flap();
   } else if (state.phase === 'gameover') {
     restartGame(state);
     setFlap(state, true);
+    audio.flap();
+  } else if (state.paused) {
+    togglePause(state);
   } else {
     setFlap(state, true);
+    audio.flap();
   }
 }
 function release() {
   setFlap(state, false);
 }
 
+function restart() {
+  if (state.phase === 'playing' || state.phase === 'gameover') {
+    restartGame(state);
+    lastCollected = 0;
+  }
+}
+
 window.addEventListener('keydown', (e) => {
   if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'ArrowUp') {
     e.preventDefault();
     if (!e.repeat) press();
+  } else if (e.code === 'KeyP' || e.code === 'Escape') {
+    e.preventDefault();
+    togglePause(state);
+  } else if (e.code === 'KeyM') {
+    audio.muted = !audio.muted;
+  } else if (e.code === 'KeyR') {
+    restart();
   }
 });
 window.addEventListener('keyup', (e) => {
