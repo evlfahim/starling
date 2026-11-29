@@ -177,3 +177,15 @@ describe('difficulty ramp & summary', () => {
     expect(typeof j.newBest).toBe('boolean');
   });
 });
+
+describe('toJSON snapshot', () => {
+  it('includes combo and paused', () => {
+    const g = createGame({ bounds, seed: 12345 });
+    startGame(g);
+    g.stars.combo = 3;
+    g.paused = true;
+    const j = toJSON(g);
+    expect(j.combo).toBe(3);
+    expect(j.paused).toBe(true);
+  });
+});

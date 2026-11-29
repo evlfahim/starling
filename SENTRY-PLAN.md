@@ -43,4 +43,4 @@ Core logic lives in src/core (pure TS: physics.ts, wind.ts, stars.ts, seed.ts, g
 - [x] 14. Fix README plugin example to read state.stars.combo and add combo/paused to toJSON output
 - [x] 15. Replace inline share text in main.ts with the exported shareText()/shareCode() from src/core/share.ts
 - [x] 16. Playtest and tune physics/difficulty/star density (e.g., flap cadence, gravity, star spawn rate) so a normal run lasts longer and collects more stars
-- [ ] 17. Add a core probe/test asserting toJSON includes combo and paused, and verify the share helpers are exercised by the UI
+- [x] 17. Add a core probe/test asserting toJSON includes combo and paused, and verify the share helpers are exercised by the UI
