@@ -1,4 +1,36 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; overflow: hidden; background: #0b1026; }
 body { display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; }
+#stage { position: relative; }
 canvas { display: block; touch-action: none; }
+#share {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 209, 102, 0.6);
+  border-radius: 999px;
+  background: rgba(10, 14, 32, 0.65);
+  color: #ffd166;
+  font: 600 13px system-ui, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.15s, transform 0.1s;
+}
+#share:hover { background: rgba(30, 38, 70, 0.85); }
+#share:active { transform: scale(0.96); }
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: rgba(10, 14, 32, 0.85);
+  color: #fff;
+  font: 600 13px system-ui, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+#toast.show { opacity: 1; }

@@ -21,3 +21,5 @@ export * from './wind';
 export * from './stars';
 
 export * from './game';
+
+export * from './share';

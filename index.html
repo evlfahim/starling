@@ -7,7 +7,11 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <canvas id="game"></canvas>
+    <div id="stage">
+      <canvas id="game"></canvas>
+      <button id="share" type="button" title="Copy daily seed to clipboard">Copy seed</button>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

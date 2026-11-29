@@ -34,6 +34,34 @@ const state: GameState = createGame({
 });
 
 const audio = new AudioFX();
+
+const shareBtn = document.getElementById('share') as HTMLButtonElement | null;
+const toast = document.getElementById('toast') as HTMLDivElement | null;
+let toastTimer = 0;
+function showToast(msg: string): void {
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove('show'), 1600);
+}
+async function copyShare(): Promise<void> {
+  const text = `Starling daily #${state.seedCode} — score ${state.score} (best ${state.bestScore})`;
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('Copied seed to clipboard');
+  } catch {
+    // Fallback for non-secure contexts
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('Copied seed to clipboard'); }
+    catch { showToast(`Seed: ${state.seedCode}`); }
+    ta.remove();
+  }
+}
+shareBtn?.addEventListener('click', (e) => { e.stopPropagation(); void copyShare(); });
 const particles: Particle[] = [];
 let lastTime = performance.now();
 let lastCollected = 0;
@@ -128,6 +156,8 @@ window.addEventListener('keydown', (e) => {
     audio.muted = !audio.muted;
   } else if (e.code === 'KeyR') {
     restart();
+  } else if (e.code === 'KeyC') {
+    void copyShare();
   }
 });
 window.addEventListener('keyup', (e) => {
