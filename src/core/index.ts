@@ -15,3 +15,5 @@ export function coreSmoke(): CoreSmoke {
 export * from './seed';
 
 export * from './physics';
+
+export * from './wind';
