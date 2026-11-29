@@ -11,3 +11,5 @@ export interface CoreSmoke {
 export function coreSmoke(): CoreSmoke {
   return { version: CORE_VERSION, ready: true };
 }
+
+export * from './seed';
